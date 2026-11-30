@@ -139,22 +139,45 @@ body.ready .frame .img img{transform:scale(1)}
 @media(max-width:900px){.hl{grid-template-columns:1fr}}
 
 /* About */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
-.collage{position:relative;aspect-ratio:1/1.05}
-.collage .a,.collage .b{position:absolute;overflow:hidden;border-radius:24px}
-.collage .a{inset:0 22% 18% 0}
-.collage .b{inset:42% 0 0 38%;border:10px solid #fff;box-shadow:0 30px 60px rgba(1,16,19,.18)}
-.collage img{width:100%;height:120%;object-fit:cover;will-change:transform}
-.collage .tag{position:absolute;left:6%;bottom:4%;background:var(--red);color:#fff;border-radius:20px;padding:20px 24px;font:600 15px/1.3 var(--sans);z-index:2;box-shadow:0 20px 40px rgba(208,53,5,.35)}
-.collage .tag b{display:block;font-size:40px;font-weight:800;line-height:1}
-.ticks{list-style:none;margin:30px 0 40px;padding:0;display:grid;gap:16px}
-.ticks li{display:flex;gap:14px;font:500 16px var(--sans)}
-.ticks li::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3L17 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
-.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.minis div{border-left:2px solid var(--red);padding-left:16px}
-.minis b{display:block;font:800 34px/1 var(--sans)}
-.minis>div>span{font-size:14px;color:var(--muted)}
-@media(max-width:900px){.about{grid-template-columns:1fr}}
+.about-sec{position:relative;background:var(--cream);overflow:hidden;padding-top:clamp(90px,11vw,160px)!important}
+.ab-mark{position:absolute;right:-2vw;top:40px;font:900 clamp(220px,34vw,520px)/.8 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(208,53,5,.14);pointer-events:none;user-select:none;will-change:transform}
+.ab-head{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:end;margin-bottom:clamp(44px,6vw,80px)}
+.ab-head h2{font-size:clamp(36px,5.2vw,72px)}
+.ab-head .lead{margin-bottom:28px}
+.ab-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.ab-img{position:relative;border-radius:30px;overflow:hidden;background:#dfe6ea}
+.ab-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 1.8s var(--ease)}
+.ab-img.in img{transform:scale(1)}
+.ab-img:hover img{transform:scale(1.05)}
+.ab-main{aspect-ratio:5/4.4}
+.ab-glass{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:18px;padding:18px 24px 18px 18px;border-radius:22px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(1,16,19,.18)}
+.ab-glass .ring{position:relative;width:74px;height:74px;flex:none}
+.ab-glass .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ab-glass .ring circle{fill:none;stroke-width:5}
+.ab-glass .ring .bg{stroke:#e6ecef}.ab-glass .ring .fg{stroke:var(--red);stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:214;transition:stroke-dashoffset 2s var(--ease) .4s}
+.ab-glass.in .ring .fg{stroke-dashoffset:24}
+.ab-glass .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 22px var(--sans)}
+.ab-glass strong{display:block;font:700 17px var(--sans)}
+.ab-glass span{font-size:14px;color:var(--muted)}
+.ab-side{display:grid;gap:clamp(20px,3vw,30px)}
+.ab-small{aspect-ratio:16/11}
+.ab-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ab-list li{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;padding:16px 18px;border-radius:20px;background:#fff;box-shadow:0 1px 0 rgba(1,16,19,.05);transition:transform .5s var(--ease),box-shadow .5s,background .4s,color .4s}
+.ab-list li:hover{transform:translateX(8px);background:var(--navy);color:#fff;box-shadow:0 20px 40px rgba(1,16,19,.18)}
+.ab-list .ic{width:54px;height:54px;border-radius:16px;background:var(--cream);color:var(--red);display:grid;place-items:center;transition:background .4s}
+.ab-list li:hover .ic{background:var(--red);color:#fff}
+.ab-list b{display:block;font:700 16px/1.3 var(--sans)}
+.ab-stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,48px);background:var(--navy);color:#fff;border-radius:28px;overflow:hidden}
+.ab-stats div{padding:clamp(24px,3vw,38px);border-right:1px solid rgba(255,255,255,.1);position:relative}
+.ab-stats div:last-child{border:0}
+.ab-stats div::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--red);transition:width 1.2s var(--ease)}
+.ab-stats.in div::before{width:100%}
+.ab-stats.in div:nth-child(2)::before{transition-delay:.2s}.ab-stats.in div:nth-child(3)::before{transition-delay:.4s}
+.ab-stats b{display:block;font:800 clamp(38px,4.4vw,60px)/1 var(--sans)}
+.ab-stats b em{font-style:normal;color:var(--red)}
+.ab-stats span{color:#a9b8bd;font-size:15px}
+@media(max-width:900px){.ab-head,.ab-grid{grid-template-columns:1fr}.ab-side{grid-template-columns:1fr}}
+@media(max-width:560px){.ab-stats{grid-template-columns:1fr}.ab-stats div{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}.ab-glass{left:14px;right:14px;bottom:14px}}
 
 /* Services – 4 designs */
 .svc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(40px,5vw,64px)}
@@ -337,27 +360,40 @@ footer a{text-decoration:none;transition:color .3s}footer a:hover{color:var(--so
   </div>
 </section>
 
-<section class="sec" id="ueber" style="padding-top:0">
-  <div class="wrap about">
-    <div class="collage">
-      <div class="a mask"><img class="par" data-s="0.08" src="https://schaudeck-stb.de/wp-content/uploads/2025/05/Tax-advice-financial-planning.jpg" alt="Steuerberatung und Finanzplanung"></div>
-      <div class="b mask" style="transition-delay:.25s"><img class="par" data-s="-0.06" src="https://schaudeck-stb.de/wp-content/uploads/2025/05/wmremove-transformed-1.jpeg" alt="Beratungsgespräch in der Kanzlei"></div>
-      <div class="tag rv"><b>45+</b>Jahre Erfahrung</div>
-    </div>
-    <div>
-      <span class="eyebrow rv">Über die Kanzlei Schaudeck</span>
-      <h2 class="rv">Steuerberatung seit über <em>45 Jahren</em></h2>
-      <p class="lead rv" style="margin-top:24px">Wir verbinden fachliche Kompetenz, langjährige Erfahrung und enge Zusammenarbeit. Im Mittelpunkt stehen dabei immer die Menschen – unsere Mandantinnen und Mandanten ebenso wie unser Team.</p>
-      <ul class="ticks rv">
-        <li>Über 45 Jahre Erfahrung in der Steuerberatung</li>
-        <li>Respektvoller Umgang auf Augenhöhe</li>
-        <li>Langfristige, persönliche Betreuung statt Standardlösungen</li>
-      </ul>
-      <div class="minis rv">
-        <div><b><span class="count" data-to="45">0</span>+</b><span>Jahre Erfahrung</span></div>
-        <div><b><span class="count" data-to="6">0</span></b><span>Leistungsbereiche</span></div>
-        <div><b>1</b><span>Familienkanzlei mit Herz</span></div>
+<section class="sec about-sec" id="ueber">
+  <div class="ab-mark" id="abMark" aria-hidden="true">45</div>
+  <div class="wrap">
+    <div class="ab-head">
+      <div>
+        <span class="eyebrow rv">Über die Kanzlei Schaudeck</span>
+        <h2 class="rv">Steuerberatung seit über <em>45 Jahren</em></h2>
       </div>
+      <div>
+        <p class="lead rv">Wir verbinden fachliche Kompetenz, langjährige Erfahrung und enge Zusammenarbeit. Im Mittelpunkt stehen dabei immer die Menschen – unsere Mandantinnen und Mandanten ebenso wie unser Team.</p>
+        <a class="btn red mag rv" href="#kontakt">Beratung anfragen <span class="ar">→</span></a>
+      </div>
+    </div>
+    <div class="ab-grid">
+      <div class="ab-img ab-main rv">
+        <img class="par" data-s="0.05" src="https://schaudeck-stb.de/wp-content/uploads/2025/05/wmremove-transformed-1.jpeg" alt="Beratungsgespräch in der Kanzlei">
+        <div class="ab-glass" id="abGlass">
+          <div class="ring"><svg viewBox="0 0 74 74"><circle class="bg" cx="37" cy="37" r="34"/><circle class="fg" cx="37" cy="37" r="34"/></svg><b><span class="count" data-to="45">0</span>+</b></div>
+          <div><strong>Jahre Erfahrung</strong><span>Familienkanzlei in München-Schwabing</span></div>
+        </div>
+      </div>
+      <div class="ab-side">
+        <div class="ab-img ab-small rv d1"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/Tax-advice-financial-planning.jpg" alt="Steuerberatung und Finanzplanung"></div>
+        <ul class="ab-list">
+          <li class="rv"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><b>Über 45 Jahre Erfahrung in der Steuerberatung</b></li>
+          <li class="rv d1"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><b>Respektvoller Umgang auf Augenhöhe</b></li>
+          <li class="rv d2"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span><b>Langfristige, persönliche Betreuung statt Standardlösungen</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ab-stats rv" id="abStats">
+      <div><b><span class="count" data-to="45">0</span><em>+</em></b><span>Jahre Erfahrung</span></div>
+      <div><b><span class="count" data-to="6">0</span></b><span>Leistungsbereiche</span></div>
+      <div><b>1</b><span>Familienkanzlei mit Herz</span></div>
     </div>
   </div>
 </section>
@@ -508,7 +544,7 @@ const count=el=>{if(el.dataset.done)return;el.dataset.done=1;const to=+el.datase
 
 // Reveal
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll?.('.count').forEach(count);if(e.target.classList.contains('count'))count(e.target);rio.unobserve(e.target)}}),{threshold:.15});
-$$('.rv,.mask,#bigword').forEach(el=>rio.observe(el));
+$$('.rv,.mask,#bigword,#abGlass').forEach(el=>rio.observe(el));
 setTimeout(()=>$$('.rv,.mask').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')}),2500);
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);cio.unobserve(e.target)}}),{threshold:.5});
 $$('.stats .count').forEach(el=>cio.observe(el));
@@ -520,7 +556,8 @@ const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-inne
  hdr.classList.toggle('solid',y>40);hdr.classList.toggle('hide',y>ly&&y>500&&!$('#links').classList.contains('open'));ly=y;
  tb.classList.toggle('show',y>800);
  if(!calm){pars.forEach(p=>{const r=p.parentElement.getBoundingClientRect();const c=r.top+r.height/2-innerHeight/2;p.style.transform=`translateY(calc(-8% + ${(-c*(+p.dataset.s)).toFixed(1)}px))`});
-  if(y<innerHeight)himg.style.translate=`0 ${y*.12}px`}
+  if(y<innerHeight)himg.style.translate=`0 ${y*.12}px`;
+  const am=$('#abMark');if(am){const r=am.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)am.style.transform=`translateY(${(r.top*-.18).toFixed(1)}px)`}}
  tick=false};
 addEventListener('scroll',()=>{if(!tick){requestAnimationFrame(onScroll);tick=true}},{passive:true});onScroll();
 
