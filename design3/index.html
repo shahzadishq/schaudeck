@@ -150,13 +150,14 @@ body.ready .frame .img img{transform:scale(1)}
 .ab-img.in img{transform:scale(1)}
 .ab-img:hover img{transform:scale(1.05)}
 .ab-main{aspect-ratio:5/4.4}
+.ab-main img{height:120%}
 .ab-glass{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:18px;padding:18px 24px 18px 18px;border-radius:22px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(1,16,19,.18)}
 .ab-glass .ring{position:relative;width:74px;height:74px;flex:none}
 .ab-glass .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .ab-glass .ring circle{fill:none;stroke-width:5}
 .ab-glass .ring .bg{stroke:#e6ecef}.ab-glass .ring .fg{stroke:var(--red);stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:214;transition:stroke-dashoffset 2s var(--ease) .4s}
 .ab-glass.in .ring .fg{stroke-dashoffset:24}
-.ab-glass .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 22px var(--sans)}
+.ab-glass .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 22px var(--sans)}
 .ab-glass strong{display:block;font:700 17px var(--sans)}
 .ab-glass span{font-size:14px;color:var(--muted)}
 .ab-side{display:grid;gap:clamp(20px,3vw,30px)}
