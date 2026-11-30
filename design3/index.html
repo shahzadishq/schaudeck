@@ -157,38 +157,11 @@ body.ready .frame .img img{transform:scale(1)}
 @media(max-width:900px){.about{grid-template-columns:1fr}}
 
 /* Services – 4 designs */
-.svc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
-.sw{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin-bottom:40px}
-.sw button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#b0bfc4;font:600 14px var(--sans);cursor:pointer;transition:background .3s,color .3s}
-.sw button:hover{color:#fff}
-.sw button[aria-selected=true]{background:var(--red);color:#fff}
-.sv{display:none}.sv.on{display:block;animation:svIn .8s var(--ease)}
-@keyframes svIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.svc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(40px,5vw,64px)}
+.sv{display:block}
 .sv .go{display:inline-flex;align-items:center;gap:10px;font:600 14px var(--sans);color:#fff;text-decoration:none}
 .sv .go i{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;transition:transform .5s var(--ease)}
 .sv .go:hover i{transform:rotate(-45deg)}
-
-/* 1 Bento */
-#v1.on{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;gap:18px}
-.bc{position:relative;border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;isolation:isolate}
-.bc:nth-child(1){grid-column:span 2;grid-row:span 2}
-.bc:nth-child(4){grid-column:span 2}
-.bc:nth-child(5){grid-column:span 2}
-.bc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
-.bc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(1,16,19,.92) 8%,rgba(1,16,19,.25) 60%,rgba(1,16,19,.1));transition:background .6s}
-.bc:hover img{transform:scale(1.08)}
-.bc:hover::after{background:linear-gradient(0deg,rgba(208,53,5,.92) 5%,rgba(1,16,19,.45) 70%)}
-.bc .in{position:absolute;left:24px;right:24px;bottom:22px}
-.bc .k{font:600 12.5px var(--sans);color:var(--soft);margin-bottom:8px;display:block;transition:color .4s}
-.bc:hover .k{color:#fff}
-.bc h3{font-size:clamp(19px,1.6vw,24px)}
-.bc:nth-child(1) h3{font-size:clamp(26px,2.6vw,38px)}
-.bc p{max-height:0;opacity:0;overflow:hidden;color:#f1e6e1;font-size:15px;transition:max-height .6s var(--ease),opacity .5s,margin .5s}
-.bc:hover p,.bc:focus-visible p,.bc:nth-child(1) p{max-height:120px;opacity:1;margin-top:10px}
-.bc .ar{position:absolute;top:20px;right:20px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);display:grid;place-items:center;transition:transform .5s var(--ease),background .4s}
-.bc:hover .ar{transform:rotate(-45deg);background:#fff;color:var(--red)}
-@media(max-width:900px){#v1.on{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.bc:nth-child(1),.bc:nth-child(4),.bc:nth-child(5){grid-column:span 2}.bc:nth-child(1){grid-row:span 1}}
-@media(max-width:560px){#v1.on{grid-template-columns:1fr}.bc{grid-column:auto!important}.bc p{max-height:120px;opacity:1;margin-top:8px}}
 
 /* 2 Panorama panels */
 #v2.on{display:flex;gap:12px;height:560px}
@@ -206,48 +179,6 @@ body.ready .frame .img img{transform:scale(1)}
 .pn .bd h3{font-size:clamp(26px,2.8vw,42px);margin:8px 0 12px;max-width:16ch}
 .pn .bd p{color:#d5dfe3;max-width:44ch;margin-bottom:20px}
 @media(max-width:860px){#v2.on{flex-direction:column;height:auto}.pn{flex:none;height:86px;transition:height .8s var(--ease)}.pn.act{height:440px}.pn .vt{writing-mode:horizontal-tb;transform:none;left:24px;bottom:auto;top:50%;translate:0 -50%}.pn .vt b{margin:0 12px 0 0}.pn .bd{left:24px;right:24px}}
-
-/* 3 Flip cards */
-#v3.on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.fc{perspective:1400px;height:380px;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:#fff}
-.fc .cardin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s var(--ease)}
-.fc:hover .cardin,.fc:focus-visible .cardin,.fc.flip .cardin{transform:rotateY(180deg)}
-.fc .fr,.fc .bk{position:absolute;inset:0;border-radius:26px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.fc .fr img{width:100%;height:100%;object-fit:cover}
-.fc .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(1,16,19,.9) 10%,transparent 60%)}
-.fc .fr .t{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:end;gap:12px}
-.fc .fr h3{font-size:22px}
-.fc .fr .t i{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-style:normal}
-.fc .bk{transform:rotateY(180deg);background:linear-gradient(150deg,#d03505,#8f2403);padding:32px;display:flex;flex-direction:column;justify-content:space-between}
-.fc:nth-child(even) .bk{background:linear-gradient(150deg,#0d2a30,#011013);border:1px solid rgba(255,255,255,.1)}
-.fc .bk .ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.14);display:grid;place-items:center}
-.fc .bk h3{font-size:24px;margin:18px 0 10px}
-.fc .bk p{color:#fbe3d9;font-size:16px}
-.fc:nth-child(even) .bk p{color:#b0bfc4}
-.fc .bk .go i{background:#fff;color:var(--red)}
-.hint{display:block;margin-top:18px;font-size:14px;color:#8fa2a9}
-@media(max-width:900px){#v3.on{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){#v3.on{grid-template-columns:1fr}.fc{height:340px}}
-
-/* 4 Carousel */
-.ctrack{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;cursor:grab;scroll-behavior:smooth}
-.ctrack::-webkit-scrollbar{display:none}
-.ctrack.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
-.cc{flex:none;width:min(440px,82vw);scroll-snap-align:start;background:#0a1f24;border:1px solid rgba(255,255,255,.08);border-radius:28px;overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
-.cc:hover{transform:translateY(-8px);border-color:rgba(243,164,135,.4)}
-.cc .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
-.cc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);pointer-events:none}
-.cc:hover .ph img{transform:scale(1.07)}
-.cc .num{position:absolute;top:18px;left:18px;padding:6px 14px;border-radius:999px;background:rgba(1,16,19,.6);backdrop-filter:blur(8px);font:600 13px var(--sans);color:var(--soft)}
-.cc .tx{padding:28px}
-.cc h3{font-size:24px;margin-bottom:10px}
-.cc p{color:#b0bfc4;margin-bottom:22px}
-.cfoot{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:34px}
-.cbar{flex:1;max-width:520px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
-.cbar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:0;transform:scaleX(.2);transition:transform .3s}
-.cbtns{display:flex;gap:10px}
-.cbtns button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:background .3s,border-color .3s}
-.cbtns button:hover{background:var(--red);border-color:var(--red)}
 
 /* Team */
 .team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
@@ -437,13 +368,7 @@ footer a{text-decoration:none;transition:color .3s}footer a:hover{color:var(--so
       <div><span class="eyebrow rv">Was wir bieten</span><h2 class="rv">Steuerliche und wirtschaftliche Expertise – <em>für Sie</em></h2></div>
       <p class="lead rv" style="max-width:40ch">Für Unternehmen, Selbstständige, Freiberufler und Privatpersonen.</p>
     </div>
-    <div class="sw" role="tablist" aria-label="Design auswählen" id="sw">
-      <button role="tab" data-v="1">1 · Bento-Raster</button><button role="tab" data-v="2">2 · Panorama-Panels</button><button role="tab" data-v="3">3 · Flip-Karten</button><button role="tab" data-v="4">4 · Karussell</button>
-    </div>
-    <div class="sv" data-v="1" id="v1"></div>
-    <div class="sv" data-v="2" id="v2"></div>
-    <div class="sv" data-v="3" id="v3"></div>
-    <div class="sv" data-v="4" id="v4"><div class="ctrack" id="ctrack"></div><div class="cfoot"><div class="cbar"><i id="cbar"></i></div><div class="cbtns"><button id="cprev" aria-label="Zurück">←</button><button id="cnext" aria-label="Weiter">→</button></div></div></div>
+    <div class="sv on" id="v2"></div>
   </div>
 </section>
 
@@ -557,44 +482,12 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 // Build services / marquee / footer
 const words=S.map(x=>`<span>${x.s}</span>`).join('');$('#track').innerHTML=words+words+words+words;
 $('#flinks').innerHTML=S.map(x=>`<li><a href="${W+x.u}">${x.s}</a></li>`).join('');
-const SI=[
- '<path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/>',
- '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/>',
- '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
- '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
- '<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/>',
- '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'
-];
-const ico=i=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SI[i]}</svg>`;
 const K=S.map(x=>x.s);
-// 1 bento
-$('#v1').innerHTML=S.map((x,i)=>`<a class="bc" href="${W+x.u}"><img src="${U+x.i}" alt="${x.t}" loading="lazy"><span class="ar">↗</span><div class="in"><span class="k">${K[i]}</span><h3>${x.t}</h3><p>${x.d}</p></div></a>`).join('');
 // 2 panels
 $('#v2').innerHTML=S.map((x,i)=>`<div class="pn${i?'':' act'}" tabindex="0" role="button" aria-expanded="${!i}" data-i="${i}"><img src="${U+x.i}" alt="${x.t}" loading="lazy"><span class="vt"><b>0${i+1}</b>${K[i]}</span><div class="bd"><span>0${i+1} / 06</span><h3>${x.t}</h3><p>${x.d}</p><a class="go" href="${W+x.u}">Mehr erfahren <i>→</i></a></div></div>`).join('');
 const pns=$$('.pn');const actP=el=>pns.forEach(p=>{const on=p===el;p.classList.toggle('act',on);p.setAttribute('aria-expanded',on)});
 pns.forEach(p=>{p.addEventListener('click',()=>actP(p));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();actP(p)}});if(matchMedia('(hover:hover)').matches)p.addEventListener('mouseenter',()=>actP(p))});
-// 3 flip
-$('#v3').innerHTML=S.map((x,i)=>`<div class="fc" tabindex="0"><div class="cardin"><div class="fr"><img src="${U+x.i}" alt="${x.t}" loading="lazy"><div class="t"><h3>${x.t}</h3><i>↻</i></div></div><div class="bk"><div><span class="ic">${ico(i)}</span><h3>${x.t}</h3><p>${x.d}</p></div><a class="go" href="${W+x.u}">Mehr erfahren <i>→</i></a></div></div></div>`).join('')+'';
-$('#v3').insertAdjacentHTML('afterend','');
-$$('.fc').forEach(c=>c.addEventListener('click',e=>{if(!e.target.closest('a'))c.classList.toggle('flip')}));
-// 4 carousel
-const ct=$('#ctrack');
-ct.innerHTML=S.map((x,i)=>`<article class="cc"><div class="ph"><img src="${U+x.i}" alt="${x.t}" loading="lazy" draggable="false"><span class="num">0${i+1} / 06</span></div><div class="tx"><h3>${x.t}</h3><p>${x.d}</p><a class="go" href="${W+x.u}">Mehr erfahren <i>→</i></a></div></article>`).join('');
-const cstep=()=>{const c=ct.querySelector('.cc');return c?c.offsetWidth+22:400};
-$('#cnext').onclick=()=>ct.scrollBy({left:cstep()});$('#cprev').onclick=()=>ct.scrollBy({left:-cstep()});
-const cupd=()=>{const m=ct.scrollWidth-ct.clientWidth;const v=ct.clientWidth/ct.scrollWidth;$('#cbar').style.transform=`scaleX(${Math.max(v,m>0?v+(1-v)*ct.scrollLeft/m:1)})`};
-ct.addEventListener('scroll',cupd,{passive:true});addEventListener('resize',cupd);
-let dn=false,dx0=0,sl0=0,moved=false;
-ct.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;moved=false;dx0=e.clientX;sl0=ct.scrollLeft;ct.classList.add('drag')});
-addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-dx0;if(Math.abs(d)>4)moved=true;ct.scrollLeft=sl0-d});
-addEventListener('pointerup',()=>{if(!dn)return;dn=false;ct.classList.remove('drag')});
-ct.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
-ct.addEventListener('keydown',e=>{if(e.key==='ArrowRight')ct.scrollBy({left:cstep()});if(e.key==='ArrowLeft')ct.scrollBy({left:-cstep()})});
-// switcher
-const setV=v=>{$$('.sv').forEach(el=>el.classList.toggle('on',el.dataset.v==v));$$('#sw button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v));try{localStorage.setItem('svcV',v)}catch(e){}if(v==4)requestAnimationFrame(cupd)};
-let v0=new URLSearchParams(location.search).get('svc');try{v0=v0||localStorage.getItem('svcV')}catch(e){}
-setV(['1','2','3','4'].includes(v0)?v0:'1');
-$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setV(b.dataset.v)});
+
 
 
 // Loader
