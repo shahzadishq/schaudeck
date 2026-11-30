@@ -42,8 +42,8 @@ header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-sh
 header.solid{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(13,42,48,.08)}
 header.hide{transform:translateY(-100%)}
 .nav{display:flex;align-items:center;gap:24px;height:86px}
-.brand{display:block;margin-right:auto}
-.brand img{width:200px;height:auto}
+.brand{display:block;margin-right:auto;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 4px 18px rgba(13,42,48,.08)}
+.brand img{width:190px;height:auto}
 .links{display:flex;gap:4px;list-style:none;margin:0;padding:6px;background:rgba(238,243,246,.85);border-radius:999px}
 .links a{display:block;padding:9px 16px;border-radius:999px;text-decoration:none;font:500 14.5px var(--sans);white-space:nowrap;transition:background .3s,color .3s}
 .links a:hover,.links a.act{background:var(--teal);color:#fff}
@@ -141,7 +141,7 @@ body.ready .up{opacity:1;transform:none}
 /* Team – horizontal pin */
 .hz{position:relative}
 .hz-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.hz-head{margin-bottom:40px}
+.hz-head{margin-bottom:40px;width:100%}
 .hz-track{display:flex;gap:28px;padding:0 max(5vw,18px);width:max-content;will-change:transform}
 .panel{flex:none;width:min(420px,78vw);height:min(58vh,520px);border-radius:30px;overflow:hidden;position:relative;background:var(--fog);padding:38px;display:flex;flex-direction:column;justify-content:flex-end}
 .panel.img{width:min(560px,86vw);padding:0}
@@ -433,7 +433,7 @@ const run=()=>{const y=scrollY,vh=innerHeight;
   sl.style.transform=`translate(${-e*60}vw,-38%) rotate(${-5-e*10}deg)`;sr.style.transform=`translate(${e*60}vw,-62%) rotate(${5+e*10}deg)`;
   sl.style.opacity=sr.style.opacity=1-e;b1.style.opacity=b2.style.opacity=clamp(1-p*3);
   b1.style.transform=`translateX(${-p*200}px)`;b2.style.transform=`translateX(${p*200}px)`;
-  const q=clamp((p-.55)/.35);veil.style.opacity=q;say.style.opacity=q;say.style.transform=`translateY(${(1-q)*30}px)`;
+  const q=clamp((p-.45)/.35);veil.style.opacity=q;say.style.opacity=q;say.style.transform=`translateY(${(1-q)*30}px)`;
   // stacking cards
   if(innerWidth>800){const cs=cards();cs.forEach((c,i)=>{const n=cs[i+1];if(!n){c.style.transform='';return}
    const cr=c.getBoundingClientRect(),nr=n.getBoundingClientRect();const k=clamp(1-(nr.top-cr.top)/cr.height);
