@@ -22,7 +22,7 @@
       <a href="#leistungen">Leistungen</a>
       <a href="#team">Team</a>
       <a href="#karriere">Karriere</a>
-      <a href="#kontakt" class="btn btn--small">Kontakt</a>
+      <a href="#kontakt" class="btn btn--small"><span>Kontakt</span></a>
     </nav>
     <button class="nav__toggle" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -30,35 +30,55 @@
 
 <main id="top">
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="hero__bg" aria-hidden="true">
-      <svg class="hero__grid" width="100%" height="100%"><defs><pattern id="g" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
-      <span class="orb orb--1"></span><span class="orb orb--2"></span>
+      <div class="aurora"><span></span><span></span><span></span></div>
+      <div class="hero__grid"></div>
+      <div class="spotlight"></div>
       <svg class="hero__lines" viewBox="0 0 1200 600" preserveAspectRatio="none"><path class="draw" d="M0 470 C 200 430, 300 300, 480 330 S 760 470, 900 260 S 1120 120, 1200 140"/><path class="draw draw--2" d="M0 540 C 240 520, 380 420, 560 440 S 880 520, 1000 380 S 1140 280, 1200 300"/></svg>
     </div>
     <div class="container hero__inner">
       <div class="hero__copy">
-        <p class="eyebrow reveal">Steuerkanzlei in München · seit über 45 Jahren</p>
+        <span class="pill reveal"><i class="pulse"></i>Steuerkanzlei in München · seit über 45 Jahren</span>
         <h1 class="hero__title">
-          <span class="line"><span>Herzlich willkommen</span></span>
-          <span class="line"><span>in der Steuerkanzlei</span></span>
-          <span class="line"><span><em>Schaudeck</em><b class="dot">.</b></span></span>
+          <span class="line"><span>Verlässliche</span></span>
+          <span class="line"><span><span class="rotator" aria-label="Steuerberatung">
+            <span class="rotator__word is-active">Steuerberatung</span>
+            <span class="rotator__word">Nachlassplanung</span>
+            <span class="rotator__word">Buchhaltung</span>
+            <span class="rotator__word">Lohnabrechnung</span>
+          </span></span></span>
+          <span class="line"><span>in München<b class="dot">.</b></span></span>
         </h1>
-        <p class="hero__lead reveal" style="--d:.5s">Verlässliche Steuerberatung in München – eine Kanzlei mit Herz und Perspektive. Als Familienkanzlei setzen wir auf persönlichen Kontakt, gegenseitigen Respekt und echte Unterstützung.</p>
+        <p class="hero__lead reveal" style="--d:.5s">Herzlich willkommen in der Steuerkanzlei Schaudeck – eine Familienkanzlei mit Herz und Perspektive, die auf persönlichen Kontakt, gegenseitigen Respekt und echte Unterstützung setzt.</p>
         <div class="hero__cta reveal" style="--d:.65s">
-          <a href="#kontakt" class="btn">Beratung anfragen <i class="arrow"></i></a>
-          <a href="#uberuns" class="btn btn--ghost">Mehr erfahren</a>
+          <a href="#kontakt" class="btn magnetic"><span>Beratung anfragen</span> <i class="arrow"></i></a>
+          <a href="#uberuns" class="btn btn--ghost magnetic"><span>Mehr erfahren</span></a>
+        </div>
+        <div class="hero__trust reveal" style="--d:.8s">
+          <div><strong><span data-count="45">0</span>+</strong><span>Jahre Erfahrung</span></div>
+          <div><strong><span data-count="6">0</span></strong><span>Leistungsbereiche</span></div>
+          <div><strong><span data-count="100">0</span>%</strong><span>persönlich</span></div>
         </div>
       </div>
-      <div class="hero__visual reveal" style="--d:.3s">
-        <div class="hero__img" data-parallax="0.06">
-          <img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/Christa-Schaudeck.webp" alt="Christa Schaudeck, Steuerberaterin">
+      <div class="hero__visual" id="scene">
+        <div class="orbit orbit--1" aria-hidden="true"></div>
+        <div class="orbit orbit--2" aria-hidden="true"><i></i></div>
+        <div class="layer hero__frame" data-depth="0.5">
+          <div class="hero__img"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/Christa-Schaudeck.webp" alt="Christa Schaudeck, Steuerberaterin"></div>
         </div>
-        <div class="badge badge--float">
-          <span class="badge__num"><span data-count="45">0</span>+</span>
-          <span class="badge__label">Jahre<br>Erfahrung</span>
+        <div class="layer rotbadge-wrap" data-depth="1.2" aria-hidden="true">
+          <div class="rotbadge">
+            <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">SEIT ÜBER 45 JAHREN • STEUERKANZLEI SCHAUDECK • </textPath></text></svg>
+            <span class="rotbadge__core">S</span>
+          </div>
         </div>
-        <div class="hero__ring" aria-hidden="true"></div>
+        <div class="layer glass-wrap glass--a" data-depth="1.6">
+          <div class="glass"><span class="glass__icon"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><div><strong>Steuererklärung</strong><small>sorgfältig &amp; fristgerecht</small></div></div>
+        </div>
+        <div class="layer glass-wrap glass--b" data-depth="1">
+          <div class="glass"><span class="glass__icon glass__icon--chart"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><strong>Strategische Planung</strong><small>Nachfolge &amp; Vermögen</small></div></div>
+        </div>
       </div>
     </div>
     <a href="#highlights" class="scroll-cue" aria-label="Weiter scrollen"><span></span></a>
@@ -89,8 +109,8 @@
   <section class="about section" id="uberuns">
     <div class="container about__grid">
       <div class="about__media">
-        <figure class="about__img about__img--a reveal" data-parallax="-0.05"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/Tax-advice-financial-planning.jpg" alt="Steuerberatung und Finanzplanung" loading="lazy"></figure>
-        <figure class="about__img about__img--b reveal" style="--d:.15s" data-parallax="0.08"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/wmremove-transformed-1.jpeg" alt="Beratungsgespräch in der Kanzlei" loading="lazy"></figure>
+        <figure class="about__img about__img--a reveal clip" data-parallax="-0.05"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/Tax-advice-financial-planning.jpg" alt="Steuerberatung und Finanzplanung" loading="lazy"></figure>
+        <figure class="about__img about__img--b reveal clip" style="--d:.15s" data-parallax="0.08"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/wmremove-transformed-1.jpeg" alt="Beratungsgespräch in der Kanzlei" loading="lazy"></figure>
         <div class="dots" aria-hidden="true"></div>
       </div>
       <div class="about__copy">
@@ -129,27 +149,27 @@
       </div>
       <div class="cards">
         <a class="card reveal" href="https://schaudeck-stb.de/steuerberatung-finanzplanung/">
-          <div class="card__img"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/business-people-working-with-ipad-high-angle-scaled-1.jpg" alt="" loading="lazy"></div>
+          <div class="card__img"><span class="card__go"><i class="arrow"></i></span><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/business-people-working-with-ipad-high-angle-scaled-1.jpg" alt="" loading="lazy"></div>
           <div class="card__body"><span class="card__no">01</span><h3>Steuerberatung &amp; Finanzplanung</h3><p>Strategien für Ihre aktuellen und langfristigen finanziellen Ziele.</p><span class="card__more">Mehr erfahren <i class="arrow"></i></span></div>
         </a>
         <a class="card reveal" style="--d:.08s" href="https://schaudeck-stb.de/steuererklaerungen-erstellen/">
-          <div class="card__img"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/asian-woman-working-through-paperwork_53876-138148.webp" alt="" loading="lazy"></div>
+          <div class="card__img"><span class="card__go"><i class="arrow"></i></span><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/asian-woman-working-through-paperwork_53876-138148.webp" alt="" loading="lazy"></div>
           <div class="card__body"><span class="card__no">02</span><h3>Steuererklärungen erstellen</h3><p>Für Privatpersonen, Unternehmen und Freiberufler – sorgfältig und fristgerecht.</p><span class="card__more">Mehr erfahren <i class="arrow"></i></span></div>
         </a>
         <a class="card reveal" style="--d:.16s" href="https://schaudeck-stb.de/betriebspruefung-vertretung/">
-          <div class="card__img"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/businessman-writing-documents-scaled-1.jpg" alt="" loading="lazy"></div>
+          <div class="card__img"><span class="card__go"><i class="arrow"></i></span><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/businessman-writing-documents-scaled-1.jpg" alt="" loading="lazy"></div>
           <div class="card__body"><span class="card__no">03</span><h3>Betriebsprüfung &amp; Vertretung</h3><p>Begleitung bei Betriebsprüfungen und Terminen mit Behörden.</p><span class="card__more">Mehr erfahren <i class="arrow"></i></span></div>
         </a>
         <a class="card reveal" href="https://schaudeck-stb.de/steuerstrategie-planung/">
-          <div class="card__img"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/accountant-calculating-profit-with-financial-analysis-graphs_74855-4937.webp" alt="" loading="lazy"></div>
+          <div class="card__img"><span class="card__go"><i class="arrow"></i></span><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/accountant-calculating-profit-with-financial-analysis-graphs_74855-4937.webp" alt="" loading="lazy"></div>
           <div class="card__body"><span class="card__no">04</span><h3>Steuerstrategie &amp; Planung</h3><p>Nachfolge-, Investitions- und Vermögensaufbaustrategien.</p><span class="card__more">Mehr erfahren <i class="arrow"></i></span></div>
         </a>
         <a class="card reveal" style="--d:.08s" href="https://schaudeck-stb.de/buchhaltung-abschluesse/">
-          <div class="card__img"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/crop-people-watching-graphics-statistics_23-2147656686.jpg" alt="" loading="lazy"></div>
+          <div class="card__img"><span class="card__go"><i class="arrow"></i></span><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/crop-people-watching-graphics-statistics_23-2147656686.jpg" alt="" loading="lazy"></div>
           <div class="card__body"><span class="card__no">05</span><h3>Buchhaltung &amp; Abschlüsse</h3><p>Finanzbuchhaltung, Jahresabschlüsse und aussagekräftige Auswertungen.</p><span class="card__more">Mehr erfahren <i class="arrow"></i></span></div>
         </a>
         <a class="card reveal" style="--d:.16s" href="https://schaudeck-stb.de/lohn-gehaltsabrechnung/">
-          <div class="card__img"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/closeup-shot-entrepreneur-working-from-home-his-personal-finances-savings_181624-21934.jpg" alt="" loading="lazy"></div>
+          <div class="card__img"><span class="card__go"><i class="arrow"></i></span><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/closeup-shot-entrepreneur-working-from-home-his-personal-finances-savings_181624-21934.jpg" alt="" loading="lazy"></div>
           <div class="card__body"><span class="card__no">06</span><h3>Lohn- &amp; Gehaltsabrechnung</h3><p>Zuverlässige Abrechnung und Kommunikation mit den Behörden.</p><span class="card__more">Mehr erfahren <i class="arrow"></i></span></div>
         </a>
       </div>
@@ -170,7 +190,7 @@
           <div class="value reveal" style="--d:.16s"><span>03</span>Persönliche Betreuung</div>
         </div>
       </div>
-      <figure class="team__img reveal" style="--d:.15s">
+      <figure class="team__img reveal clip" style="--d:.15s">
         <img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/IMG_20250313_123831-min-scaled-2-768x1024.webp" alt="Das Team der Steuerkanzlei Schaudeck" loading="lazy" data-parallax="-0.04">
       </figure>
     </div>
@@ -240,7 +260,7 @@
         </div>
         <label><span>Betreff</span><input name="subject"></label>
         <label><span>Nachricht</span><textarea name="message" rows="5" required></textarea></label>
-        <button class="btn btn--full" type="submit">Nachricht senden <i class="arrow"></i></button>
+        <button class="btn btn--full" type="submit"><span>Nachricht senden</span> <i class="arrow"></i></button>
         <p class="form__note">Ihre Nachricht wird in Ihrem E-Mail-Programm geöffnet.</p>
       </form>
     </div>

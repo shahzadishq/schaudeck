@@ -3,13 +3,33 @@
   const nav = document.getElementById('nav');
   const progress = document.querySelector('.progress');
 
+  // Split section headings into words
+  const splitWords = (node, counter) => {
+    [...node.childNodes].forEach((ch) => {
+      if (ch.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        ch.textContent.split(/( +)/).forEach((part) => {
+          if (!part) return;
+          if (/^ +$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const i = document.createElement('span'); i.textContent = part; i.style.setProperty('--i', counter.n++);
+          w.appendChild(i); frag.appendChild(w);
+        });
+        ch.replaceWith(frag);
+      } else if (ch.nodeType === 1) splitWords(ch, counter);
+    });
+  };
+  document.querySelectorAll('main h2.reveal').forEach((h) => {
+    h.classList.remove('reveal'); h.classList.add('split'); splitWords(h, { n: 0 });
+  });
+
   // Reveal on scroll
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  document.querySelectorAll('.reveal, .split').forEach((el) => io.observe(el));
 
   // Counters
   const countIO = new IntersectionObserver((entries) => {
@@ -69,6 +89,70 @@
     toggle.setAttribute('aria-expanded', open);
   });
   links.forEach((a) => a.addEventListener('click', () => { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', false); }));
+
+  // Rotating hero words
+  const words = [...document.querySelectorAll('.rotator__word')];
+  const rot = document.querySelector('.rotator');
+  if (words.length && !reduce) {
+    let idx = 0;
+    setInterval(() => {
+      const prev = words[idx]; idx = (idx + 1) % words.length; const next = words[idx];
+      prev.classList.remove('is-active'); prev.classList.add('is-out');
+      next.classList.add('is-active');
+      rot.setAttribute('aria-label', next.textContent);
+      setTimeout(() => { prev.style.transition = 'none'; prev.classList.remove('is-out'); void prev.offsetWidth; prev.style.transition = ''; }, 850);
+    }, 2600);
+  }
+
+  const fine = matchMedia('(pointer: fine)').matches && !reduce;
+  if (fine) {
+    // Hero spotlight + layered mouse parallax
+    const hero = document.querySelector('.hero');
+    const layers = [...document.querySelectorAll('#scene .layer')];
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      hero.style.setProperty('--x', px * 100 + '%'); hero.style.setProperty('--y', py * 100 + '%');
+      layers.forEach((l) => { const d = +l.dataset.depth * 22; l.style.transform = `translate3d(${(px - .5) * -d}px, ${(py - .5) * -d}px, 0)`; });
+    });
+    hero.addEventListener('mouseleave', () => layers.forEach((l) => (l.style.transform = '')));
+
+    // Magnetic buttons
+    document.querySelectorAll('.magnetic').forEach((b) => {
+      b.addEventListener('mousemove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+      });
+      b.addEventListener('mouseleave', () => (b.style.transform = ''));
+    });
+
+    // 3D tilt cards with glare
+    document.querySelectorAll('.card').forEach((c) => {
+      c.addEventListener('transitionend', () => c.classList.contains('is-in') && c.classList.add('ready'), { once: true });
+      setTimeout(() => c.classList.add('ready'), 2500);
+      c.addEventListener('mousemove', (e) => {
+        const r = c.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+        if (c.classList.contains('ready')) c.style.transform = `rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 10}deg) translateY(-6px)`;
+      });
+      c.addEventListener('mouseleave', () => (c.style.transform = ''));
+    });
+
+    // Custom cursor
+    const ring = document.createElement('div'); ring.className = 'cursor';
+    const dot = document.createElement('div'); dot.className = 'cursor-dot';
+    document.body.append(ring, dot);
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`; document.body.classList.add('has-cursor'); });
+    document.addEventListener('mouseleave', () => document.body.classList.remove('has-cursor'));
+    const loop = () => { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); };
+    loop();
+    document.querySelectorAll('a, button, input, textarea, .card').forEach((el) => {
+      el.addEventListener('mouseenter', () => ring.classList.add('is-hover'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('is-hover'));
+    });
+  }
 
   // Contact form -> mailto (static hosting)
   document.getElementById('contactForm').addEventListener('submit', (e) => {
