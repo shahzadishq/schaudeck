@@ -144,9 +144,7 @@
         const r = c.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
-        if (c.classList.contains('ready')) c.style.transform = `rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 10}deg) translateY(-6px)`;
       });
-      c.addEventListener('mouseleave', () => (c.style.transform = ''));
     });
 
     // spotlight that follows the mouse (bento tiles, glow cards)

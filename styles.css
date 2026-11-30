@@ -940,3 +940,14 @@ body[data-hero="4"] .highlights,body[data-hero="5"] .highlights{margin-top:0;pad
 .benefit:hover .benefit__icon svg{stroke:var(--gold)}
 .benefit:hover{box-shadow:0 30px 50px -22px rgba(150,36,2,.8)}
 @keyframes ring{0%,70%,100%{transform:none}75%{transform:rotate(-14deg)}80%{transform:rotate(12deg)}85%{transform:rotate(-10deg)}90%{transform:rotate(6deg)}}
+
+/* About: big photo on the right (money jar visible), small photo bottom-left */
+.about__img--a{left:auto;right:0;width:74%;height:80%}
+.about__img--a img{object-position:80% 72%}
+.about__img--b{right:auto;left:0;bottom:0;width:50%;height:50%;z-index:2}
+.about__media .dots{left:auto;right:-30px;bottom:0}
+/* Hero 3: show the money jar in the left fan card */
+.fan-card:nth-child(1) img{object-position:78% 75%}
+/* Service cards (style 1): no tilt, gentle lift only */
+.card{transform-style:flat}
+.card.ready:hover,.card:hover{transform:translateY(-6px)}
