@@ -122,8 +122,9 @@ body.ready .frame .img img{transform:scale(1)}
 /* Reveal */
 .rv{opacity:0;transform:translateY(50px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 .rv.in{opacity:1;transform:none}
-.mask{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease)}
-.mask.in{clip-path:inset(0)}
+.mask::after{content:"";position:absolute;inset:0;z-index:3;background:var(--paper);transform-origin:50% 0;transition:transform 1.4s var(--ease);pointer-events:none}
+.dark .mask::after{background:var(--navy)}
+.mask.in::after{transform:scaleY(0)}
 
 /* Highlights */
 .hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -251,7 +252,7 @@ footer a{text-decoration:none;transition:color .3s}footer a:hover{color:var(--so
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv,.fade{opacity:1;transform:none}.mask,.frame .img{clip-path:none}.line>span{transform:none}#loader{display:none}
+  .rv,.fade{opacity:1;transform:none}.mask::after{display:none}.frame .img{clip-path:none}.line>span{transform:none}#loader{display:none}
 }
 </style>
 </head>
@@ -318,8 +319,8 @@ footer a{text-decoration:none;transition:color .3s}footer a:hover{color:var(--so
 <section class="sec" id="ueber" style="padding-top:0">
   <div class="wrap about">
     <div class="collage">
-      <div class="a mask"><img class="par" data-s="0.08" src="https://schaudeck-stb.de/wp-content/uploads/2025/05/Tax-advice-financial-planning.jpg" alt="Steuerberatung und Finanzplanung" loading="lazy"></div>
-      <div class="b mask" style="transition-delay:.25s"><img class="par" data-s="-0.06" src="https://schaudeck-stb.de/wp-content/uploads/2025/05/wmremove-transformed-1.jpeg" alt="Beratungsgespräch in der Kanzlei" loading="lazy"></div>
+      <div class="a mask"><img class="par" data-s="0.08" src="https://schaudeck-stb.de/wp-content/uploads/2025/05/Tax-advice-financial-planning.jpg" alt="Steuerberatung und Finanzplanung"></div>
+      <div class="b mask" style="transition-delay:.25s"><img class="par" data-s="-0.06" src="https://schaudeck-stb.de/wp-content/uploads/2025/05/wmremove-transformed-1.jpeg" alt="Beratungsgespräch in der Kanzlei"></div>
       <div class="tag rv"><b>45+</b>Jahre Erfahrung</div>
     </div>
     <div>
@@ -481,6 +482,7 @@ const count=el=>{if(el.dataset.done)return;el.dataset.done=1;const to=+el.datase
 // Reveal
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll?.('.count').forEach(count);if(e.target.classList.contains('count'))count(e.target);rio.unobserve(e.target)}}),{threshold:.15});
 $$('.rv,.mask').forEach(el=>rio.observe(el));
+setTimeout(()=>$$('.rv,.mask').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')}),2500);
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);cio.unobserve(e.target)}}),{threshold:.5});
 $$('.stats .count').forEach(el=>cio.observe(el));
 
