@@ -322,9 +322,9 @@ footer{background:#000c0e;color:#a9b8bd;padding:90px 0 30px;overflow:hidden;posi
 .fcontact small{display:block;font-size:12.5px;color:#6f8389;margin-bottom:1px}
 .fcontact a,.fcontact span{color:#d5dfe3;overflow-wrap:anywhere}
 .fcontact ul{gap:16px}
-.flinks a{display:inline-flex;align-items:center;gap:8px}
+.flinks a{display:inline-flex;align-items:center}
 .flinks a::before{content:"";width:0;height:1.5px;background:var(--soft);transition:width .35s var(--ease)}
-.flinks a:hover::before{width:14px}
+.flinks a:hover::before{width:14px;margin-right:8px}
 .fsoc{display:flex;gap:10px;margin-top:22px}
 .fsoc a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);font:600 13px var(--sans);color:#d5dfe3}
 .fsoc a:hover{background:var(--red);border-color:var(--red);color:#fff}
@@ -333,7 +333,7 @@ footer .brand{display:inline-block;margin-bottom:20px}
 footer h4{font-size:16px;color:#fff;margin-bottom:16px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 footer a{text-decoration:none;transition:color .3s}footer a:hover{color:var(--soft)}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.08);margin-top:10px;padding-top:24px;font-size:14px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.08);margin-top:10px;padding-top:24px;padding-right:70px;font-size:14px}
 .legal nav{display:flex;gap:20px}
 #top-btn{position:fixed;right:22px;bottom:22px;z-index:40;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 12px 30px rgba(208,53,5,.4);opacity:0;transform:translateY(20px);transition:all .5s var(--ease);pointer-events:none}
 #top-btn.show{opacity:1;transform:none;pointer-events:auto}
