@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schaudeck – Design 2</title>
+<meta name="description" content="Verlässliche Steuerberatung in München – eine Kanzlei mit Herz und Perspektive. Seit über 45 Jahren.">
+<link rel="icon" href="https://schaudeck-stb.de/wp-content/uploads/2025/05/cropped-cropped-fab-icon-270x270.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, ruhig, vertrauenswürdig – Familienkanzlei, nicht Konzern
+   IDEA: ein Schwabinger Altbau mit erleuchteten Fenstern – die Kanzlei als Haus, in dem man empfangen wird
+   PICTURE: illustrierte Altbaufassade (Belgradstraße) im Abendlicht, Fenster leuchten nacheinander auf
+   COLOUR and TYPE: Himmelblau-Feld #4fb3e8, Weiß, Tinte #10223a, Orange #ff7a1a nur für das Wichtigste; Outfit + Inter
+   LAYOUT: blaue Bühne mit Haus, darunter klare weiße Bänder; Leistungen als Auswahl-Liste mit Detailfläche */
+:root{color-scheme:light dark;
+--sky:light-dark(#4fb3e8,#1d5f86);--sky2:light-dark(#d9eef9,#13314a);
+--bg:light-dark(#ffffff,#0b1726);--panel:light-dark(#f2f8fc,#102236);
+--ink:light-dark(#10223a,#e8f1f8);--soft:light-dark(#46597a,#a9bccf);
+--line:light-dark(#dbe6ee,#22384f);--acc:#ff7a1a;--onsky:#0b1d33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:600}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Outfit,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--acc);color:#1b0d00}
+.btn.sec{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* Nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo b{font:600 19px/1.1 Outfit,sans-serif;display:block}
+.logo small{font-size:13px;color:var(--soft)}
+.mark{width:42px;height:42px;border-radius:12px;background:var(--sky);display:grid;place-items:center;color:var(--onsky);font:700 20px Outfit,sans-serif;flex:none}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{background:var(--panel)}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;color:inherit;font-size:20px;cursor:pointer}
+@media(max-width:900px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 16px 18px;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.nav .btn{display:none}}
+
+/* Hero */
+.hero{background:var(--sky);color:var(--onsky);position:relative;overflow:hidden}
+:root[data-theme=dark] .hero,.hero{--onsky:light-dark(#0b1d33,#eaf4fb)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;padding:clamp(40px,6vw,80px) max(5vw,16px) 0}
+.kicker{font-weight:500;font-size:15px;opacity:.85;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:600;margin-bottom:22px}
+.hero h1 span{display:block;font-weight:400;opacity:.9;font-size:.62em;margin-top:12px;line-height:1.25}
+.hero p.lead{color:inherit;opacity:.9;margin-bottom:30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(36px,5vw,64px)}
+.ph{position:relative;overflow:hidden;background:var(--sky2)}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.portrait{position:relative;align-self:end;max-width:460px;width:100%;justify-self:center}
+.portrait .ph{aspect-ratio:4/5;border-radius:999px 999px 0 0;border:8px solid rgba(255,255,255,.55);border-bottom:0}
+.portrait .ph>img{object-position:center top}
+.badge{position:absolute;background:light-dark(#fff,#0b1726);color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 12px 30px rgba(11,29,51,.18);font-size:14px;line-height:1.3;max-width:220px}
+.badge b{display:block;font:600 16px Outfit,sans-serif}
+.badge.b1{left:-18px;top:38%}.badge.b2{right:-14px;top:64%}
+.stamp{position:absolute;right:-6px;top:6%;width:104px;height:104px;border-radius:50%;background:var(--acc);color:#1b0d00;display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.stamp b{font:700 30px/1 Outfit,sans-serif}.stamp span{font-size:12px;font-weight:600}
+@media(max-width:520px){.badge{font-size:13px;padding:10px 12px;max-width:170px}.badge.b1{left:0}.badge.b2{right:0}.stamp{width:84px;height:84px}.stamp b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+.facts{background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:1240px;margin:0 auto;position:relative}
+.facts div{padding:26px clamp(16px,3vw,36px);border-right:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts b{display:block;font:600 clamp(30px,4vw,44px)/1 Outfit,sans-serif}
+.facts b em{font-style:normal;color:var(--acc)}
+.facts span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--line);padding:18px 20px}}
+
+/* Highlights */
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);padding-top:clamp(32px,4vw,56px)}
+.hl article{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.ico{width:52px;height:52px;border-radius:16px;background:var(--sky2);display:grid;place-items:center;color:var(--ink)}
+.ico svg{width:26px;height:26px}
+.hl p{color:var(--soft);margin-top:6px}
+@media(max-width:860px){.hl{grid-template-columns:1fr}}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.about .lead{margin:20px 0 26px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ticks li{display:flex;gap:14px;align-items:flex-start;font-weight:500}
+.ticks li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3L17 9' fill='none' stroke='%231b0d00' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;margin-top:1px}
+.quote{background:var(--panel);border-radius:28px;padding:clamp(28px,4vw,48px);position:relative}
+.quote svg{width:100%;height:auto;display:block;margin-bottom:22px}
+.quote p{font:500 clamp(20px,2.2vw,26px)/1.35 Outfit,sans-serif}
+.quote small{display:block;margin-top:14px;color:var(--soft);font-size:15px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+/* Services */
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px}
+.svc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:stretch}
+.tabs{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tabs button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:14px 20px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:inherit;font:600 18px Outfit,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.tabs button:hover{border-color:var(--sky)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button i{font-style:normal;font-size:22px;line-height:1;opacity:.6}
+.detail{background:var(--sky2);border-radius:28px;padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+.svcph{aspect-ratio:16/9;border-radius:18px;display:grid;place-items:center;background:var(--bg)}
+.svcph svg{width:60%;max-width:260px;height:auto}
+.detail h3{font-size:clamp(24px,2.6vw,32px)}
+.detail ul{margin:0;padding-left:20px;color:var(--soft)}
+.detail li{margin:4px 0}
+.detail .who{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.svc{grid-template-columns:1fr}.detail{order:2}}
+
+/* Team */
+.team{background:var(--ink);color:var(--bg)}
+.team .lead{color:inherit;opacity:.78;margin-top:18px}
+.values{display:grid;grid-template-columns:1fr;gap:18px;margin-top:44px}
+.values div{border-top:2px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:20px}
+.values h3{color:var(--sky);margin-bottom:8px;font-size:24px}
+.values p{opacity:.78}
+.teamwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.teamph{aspect-ratio:3/4;border-radius:28px;background:#1a3150}
+@media(max-width:760px){.teamwrap{grid-template-columns:1fr}.teamph{max-width:420px}}
+@media(max-width:760px){.values{grid-template-columns:1fr}}
+
+/* Career */
+.career{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.perks{display:grid;gap:14px;margin-top:28px}
+.perks div{background:var(--panel);border-radius:18px;padding:20px 22px}
+.perks p{color:var(--soft);margin-top:4px;font-size:15.5px}
+.jobs{background:var(--sky);color:var(--onsky);border-radius:28px;padding:clamp(26px,4vw,44px);align-self:start}
+.jobs h3{font-size:26px;margin-bottom:8px}
+.jobs>p{opacity:.85;margin-bottom:22px}
+.jobs a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:light-dark(#fff,#0b1726);color:var(--ink);text-decoration:none;padding:18px 20px;border-radius:16px;margin-bottom:10px;font:600 17px Outfit,sans-serif;transition:transform .2s}
+.jobs a:hover{transform:translateX(4px)}
+.jobs a span{color:var(--acc);font-size:22px}
+.jobs small{display:block;opacity:.85;margin-top:14px;font-size:14px}
+@media(max-width:860px){.career{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{background:var(--panel)}
+.cgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);margin-top:36px}
+.card{background:var(--bg);border-radius:24px;padding:clamp(22px,3vw,36px);border:1px solid var(--line)}
+.info{display:grid;gap:20px}
+.info dt{font-size:14px;color:var(--soft)}
+.info dd{margin:2px 0 0;font:600 19px/1.35 Outfit,sans-serif}
+.info dd a{text-decoration:none}
+.info dd a:hover{text-decoration:underline}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.full{grid-column:1/-1}
+input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+input:focus,textarea:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 35%,transparent)}
+textarea{min-height:130px;resize:vertical}
+.fnote{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.ok{grid-column:1/-1;display:none;background:var(--sky2);border-radius:12px;padding:12px 14px;font-size:15px}
+.ok.show{display:block}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+/* Footer */
+footer{background:var(--bg);border-top:1px solid var(--line);padding:56px max(5vw,16px) 28px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:28px}
+footer h4{font:600 16px Outfit,sans-serif;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none;color:var(--soft)}
+footer a:hover{color:var(--ink)}
+footer p{color:var(--soft);font-size:15px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:14px;color:var(--soft)}
+.legal nav{display:flex;gap:18px}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><span class="mark">S</span><span><b>Christa Schaudeck</b><small>Steuerberaterin · München</small></span></a>
+    <button class="menu" id="menu" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    <ul class="links" id="links">
+      <li><a href="#ueber">Über uns</a></li>
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#karriere">Karriere</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn pri" href="#kontakt">Beratung anfragen</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Steuerkanzlei in München-Schwabing · seit über 45 Jahren</p>
+      <h1>Verlässliche Steuerberatung in München.<span>Nachlassplanung, Buchhaltung und Lohnabrechnung – aus einer Hand.</span></h1>
+      <p class="lead">Eine Familienkanzlei mit Herz und Perspektive: persönlicher Kontakt, gegenseitiger Respekt und echte Unterstützung – für Unternehmen, Selbstständige und Privatpersonen.</p>
+      <div class="cta">
+        <a class="btn pri" href="#kontakt">Beratung anfragen →</a>
+        <a class="btn sec" href="#ueber">Mehr erfahren</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="ph"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/Christa-Schaudeck.webp" alt="Christa Schaudeck, Steuerberaterin" fetchpriority="high"></div>
+      <div class="badge b1"><b>Steuererklärung</b>sorgfältig &amp; fristgerecht</div>
+      <div class="badge b2"><b>Strategische Planung</b>Nachfolge &amp; Vermögen</div>
+      <div class="stamp"><b>45+</b><span>Jahre</span></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>45<em>+</em></b><span>Jahre Erfahrung in München</span></div>
+    <div><b>6</b><span>Leistungsbereiche aus einer Hand</span></div>
+    <div><b>100<em>%</em></b><span>persönliche Betreuung</span></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap hl">
+    <article><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg></span><div><h3>Strategische Steuerberatung</h3><p>Maßgeschneiderte steuerliche Lösungen, die zu Ihren Zielen passen.</p></div></article>
+    <article><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21V11m0 0c0-4 3-6 7-6 0 4-3 6-7 6zm0 2c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span><div><h3>Effiziente Nachlassplanung</h3><p>Vorausschauend planen und Vermögen sicher in die nächste Generation führen.</p></div></article>
+    <article><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5m-2-5c1-.6 2.5-1 4-1 3 0 6 2 6 5"/></svg></span><div><h3>Zuverlässig beraten, stark im Team</h3><p>Persönliche Betreuung durch ein eingespieltes, erfahrenes Team.</p></div></article>
+  </div>
+</section>
+
+<section class="band" id="ueber" style="padding-top:0">
+  <div class="wrap about">
+    <div>
+      <h2>Steuerberatung seit über 45 Jahren</h2>
+      <p class="lead">Wir verbinden fachliche Kompetenz, langjährige Erfahrung und enge Zusammenarbeit. Im Mittelpunkt stehen immer die Menschen – unsere Mandanten und unser Team.</p>
+      <ul class="ticks">
+        <li>Über 45 Jahre Erfahrung in der Steuerberatung</li>
+        <li>Respektvoller Umgang auf Augenhöhe</li>
+        <li>Langfristige, persönliche Betreuung statt Standardlösungen</li>
+      </ul>
+    </div>
+    <figure class="quote" style="margin:0">
+      <div class="ph" style="aspect-ratio:16/10;border-radius:20px;margin-bottom:22px"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/wmremove-transformed-1.jpeg" alt="Beratungsgespräch in der Kanzlei" loading="lazy"></div>
+      <p>Eine Familienkanzlei mit Herz – hier kennt man Sie und Ihre Geschichte.</p>
+      <small>Kanzlei Schaudeck, Belgradstraße 55</small>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="leistungen" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="svc-head">
+      <div><h2>Steuerliche und wirtschaftliche Expertise – für Sie</h2></div>
+      <p class="lead" style="max-width:42ch">Für Unternehmen, Selbstständige, Freiberufler und Privatpersonen. Wählen Sie einen Bereich:</p>
+    </div>
+    <div class="svc">
+      <ul class="tabs" role="tablist" id="tabs"></ul>
+      <div class="detail" role="tabpanel" id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band team" id="team">
+  <div class="wrap teamwrap"><div>
+    <h2>Menschen statt Hierarchien</h2>
+    <p class="lead">Erfahrene Steuerprofis, die mit Vertrauen, Teamgeist und persönlicher Fürsorge zusammenarbeiten – für Sie und miteinander.</p>
+    <div class="values">
+      <div><h3>Vertrauen</h3><p>Offen, ehrlich und verlässlich – die Basis jeder guten Zusammenarbeit.</p></div>
+      <div><h3>Teamgeist</h3><p>Wir arbeiten Hand in Hand und teilen unser Wissen.</p></div>
+      <div><h3>Persönliche Betreuung</h3><p>Feste Ansprechpartner, die Ihre Situation wirklich kennen.</p></div>
+    </div></div>
+    <div class="ph teamph"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/IMG_20250313_123831-min-scaled-2-768x1024.webp" alt="Das Team der Steuerkanzlei Schaudeck" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="karriere">
+  <div class="wrap career">
+    <div>
+      <h2>Werden Sie Teil unseres Teams</h2>
+      <p class="lead" style="margin-top:18px">Wir suchen Verstärkung – und bieten Teamgeist, Vertrauen und Flexibilität.</p>
+      <div class="perks">
+        <div><h3>Weiterbildung &amp; Entwicklung</h3><p>Schulungen und Workshops, gefördert oder vollständig von der Kanzlei bezahlt.</p></div>
+        <div><h3>Anerkennung &amp; Wertschätzung</h3><p>Faire Vergütung, Prämien, bezahlte Fortbildungen und zusätzliche Urlaubstage.</p></div>
+        <div><h3>Work-Life-Balance</h3><p>Flexible Arbeitszeiten, die zu Ihrem Leben passen.</p></div>
+      </div>
+    </div>
+    <div class="jobs">
+      <h3>Offene Stellen</h3>
+      <p>Bewerben Sie sich einfach per E-Mail.</p>
+      <a href="mailto:steuerkanzlei@schaudeck-stb.de?subject=Bewerbung%20Steuerberater%20(m/w/d)">Steuerberater (m/w/d)<span>→</span></a>
+      <a href="mailto:steuerkanzlei@schaudeck-stb.de?subject=Bewerbung%20Lohnbuchhalter%20(m/w/d)">Lohnbuchhalter (m/w/d)<span>→</span></a>
+      <a href="mailto:steuerkanzlei@schaudeck-stb.de?subject=Bewerbung%20Steuerfachangestellte%20(m/w/d)">Steuerfachangestellte (m/w/d)<span>→</span></a>
+      <small>Bewerbungen an: steuerkanzlei@schaudeck-stb.de</small>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="kontakt">
+  <div class="wrap">
+    <h2>Wir sind für Sie da</h2>
+    <div class="cgrid">
+      <div class="card">
+        <div class="ph" style="aspect-ratio:16/9;border-radius:16px;margin-bottom:24px"><img src="https://schaudeck-stb.de/wp-content/uploads/2025/05/contact-Picsart-AiImageEnhancer.webp" alt="Kanzlei Schaudeck" loading="lazy"></div>
+        <dl class="info" style="margin:0">
+          <div><dt>Adresse</dt><dd>Belgradstraße 55<br>80796 München (Schwabing)</dd></div>
+          <div><dt>Telefon</dt><dd><a href="tel:+49895502525">(089) 5502525</a></dd></div>
+          <div><dt>E-Mail</dt><dd><a href="mailto:steuerkanzlei@schaudeck-stb.de" style="overflow-wrap:anywhere">steuerkanzlei@schaudeck-stb.de</a></dd></div>
+        </dl>
+        <a class="btn sec" style="margin-top:26px" href="https://www.google.com/maps/search/?api=1&query=Belgradstra%C3%9Fe+55+80796+M%C3%BCnchen">Route planen ↗</a>
+      </div>
+      <form class="card" id="form" novalidate>
+        <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
+        <label>Unternehmen<input id="f-firma" name="firma" autocomplete="organization"></label>
+        <label>Telefon<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
+        <label>E-Mail<input id="f-mail" name="mail" type="email" required autocomplete="email"></label>
+        <label class="full">Betreff<input id="f-betreff" name="betreff"></label>
+        <label class="full">Nachricht<textarea id="f-msg" name="msg" required></textarea></label>
+        <div class="ok" id="ok"></div>
+        <button class="btn pri" type="submit" style="justify-self:start">Nachricht senden →</button>
+        <p class="fnote">Ihre Nachricht wird in Ihrem E-Mail-Programm geöffnet.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#top" style="margin-bottom:14px"><span class="mark">S</span><span><b>Christa Schaudeck</b><small>Steuerberaterin</small></span></a><p>Verlässliche Steuerberatung in München – eine Kanzlei mit Herz und Perspektive.</p></div>
+      <div><h4>Direkt zu</h4><ul><li><a href="#top">Startseite</a></li><li><a href="#ueber">Über uns</a></li><li><a href="#leistungen">Leistungen</a></li><li><a href="#team">Team</a></li><li><a href="#karriere">Karriere</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+      <div><h4>Leistungen</h4><ul id="flinks"></ul></div>
+      <div><h4>Kontakt</h4><p>Belgradstraße 55<br>80796 München</p><p style="margin-top:8px"><a href="tel:+49895502525">(089) 5502525</a><br><a href="mailto:steuerkanzlei@schaudeck-stb.de">steuerkanzlei@schaudeck-stb.de</a></p></div>
+    </div>
+    <div class="legal"><span>© 2026 Christa Schaudeck Steuerberatung. Alle Rechte vorbehalten.</span><nav><a href="#">Impressum</a><a href="#">Datenschutz</a></nav></div>
+  </div>
+</footer>
+
+<script>
+{
+const S=[
+ {t:'Steuerberatung & Finanzplanung',s:'Steuerberatung',d:'Strategien für Ihre aktuellen und langfristigen finanziellen Ziele.',p:['Laufende steuerliche Beratung','Finanzplanung mit Weitblick','Klare Empfehlungen statt Fachchinesisch'],w:'Unternehmen · Selbstständige · Privatpersonen',ic:'chart',im:'business-people-working-with-ipad-high-angle-scaled-1.jpg'},
+ {t:'Steuererklärungen erstellen',s:'Steuererklärungen',d:'Für Privatpersonen, Unternehmen und Freiberufler – sorgfältig und fristgerecht.',p:['Einkommensteuer','Betriebliche Steuererklärungen','Fristen im Blick – Sie müssen an nichts denken'],w:'Privatpersonen · Unternehmen · Freiberufler',ic:'doc',im:'asian-woman-working-through-paperwork_53876-138148.webp'},
+ {t:'Betriebsprüfung & Vertretung',s:'Betriebsprüfung',d:'Wir begleiten Sie bei Betriebsprüfungen und Terminen mit den Behörden.',p:['Vorbereitung auf die Prüfung','Begleitung vor Ort','Kommunikation mit dem Finanzamt'],w:'Unternehmen · Selbstständige',ic:'shield',im:'businessman-writing-documents-scaled-1.jpg'},
+ {t:'Steuerstrategie & Planung',s:'Steuerstrategie',d:'Nachfolge-, Investitions- und Vermögensaufbaustrategien.',p:['Unternehmensnachfolge','Nachlass- und Vermögensplanung','Investitionsentscheidungen steuerlich prüfen'],w:'Familien · Unternehmer · Vermögende',ic:'tree',im:'accountant-calculating-profit-with-financial-analysis-graphs_74855-4937.webp'},
+ {t:'Buchhaltung & Abschlüsse',s:'Buchhaltung',d:'Finanzbuchhaltung, Jahresabschlüsse und aussagekräftige Auswertungen.',p:['Laufende Finanzbuchhaltung','Jahresabschlüsse','Auswertungen, die Entscheidungen erleichtern'],w:'Unternehmen · Freiberufler',ic:'book',im:'crop-people-watching-graphics-statistics_23-2147656686.jpg'},
+ {t:'Lohn- & Gehaltsabrechnung',s:'Lohnabrechnung',d:'Zuverlässige Abrechnung und Kommunikation mit den Behörden.',p:['Monatliche Lohn- und Gehaltsabrechnung','Meldungen an Behörden und Kassen','Ansprechpartner für Ihre Mitarbeitenden'],w:'Arbeitgeber jeder Größe',ic:'pay',im:'closeup-shot-entrepreneur-working-from-home-his-personal-finances-savings_181624-21934.jpg'}
+];
+const U='https://schaudeck-stb.de/wp-content/uploads/2025/05/';
+const ICON={
+ chart:'<rect x="40" y="110" width="40" height="60" rx="6" fill="var(--sky)"/><rect x="100" y="70" width="40" height="100" rx="6" fill="var(--ink)"/><rect x="160" y="40" width="40" height="130" rx="6" fill="#ff7a1a"/><path d="M40 60 L120 40 L200 15" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ doc:'<rect x="70" y="10" width="120" height="160" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><rect x="90" y="40" width="80" height="8" rx="4" fill="var(--sky)"/><rect x="90" y="62" width="64" height="8" rx="4" fill="var(--line)"/><rect x="90" y="84" width="72" height="8" rx="4" fill="var(--line)"/><circle cx="180" cy="150" r="26" fill="#ff7a1a"/><path d="M168 150l8 8 16-16" stroke="#1b0d00" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ shield:'<path d="M130 10 L200 36 V90 C200 130 170 158 130 172 C90 158 60 130 60 90 V36 Z" fill="var(--sky)"/><path d="M130 10 V172 C90 158 60 130 60 90 V36Z" fill="var(--ink)" opacity=".15"/><path d="M100 92l22 22 40-44" stroke="var(--ink)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ tree:'<rect x="124" y="100" width="12" height="72" fill="var(--ink)"/><circle cx="130" cy="74" r="50" fill="var(--sky)"/><circle cx="96" cy="96" r="28" fill="var(--ink)" opacity=".2"/><circle cx="160" cy="58" r="10" fill="#ff7a1a"/><circle cx="104" cy="66" r="8" fill="#ff7a1a"/><circle cx="146" cy="96" r="8" fill="#ff7a1a"/>',
+ book:'<path d="M30 30 Q80 14 130 34 V170 Q80 150 30 166Z" fill="var(--sky)"/><path d="M230 30 Q180 14 130 34 V170 Q180 150 230 166Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><path d="M150 70h60M150 96h60M150 122h40" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/><path d="M50 70h56M50 96h56" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>',
+ pay:'<rect x="40" y="40" width="180" height="110" rx="14" fill="var(--ink)"/><rect x="40" y="66" width="180" height="18" fill="var(--sky)"/><rect x="60" y="110" width="60" height="10" rx="5" fill="#fff" opacity=".6"/><circle cx="190" cy="120" r="16" fill="#ff7a1a"/>'
+};
+const tabs=document.getElementById('tabs'),det=document.getElementById('detail');
+tabs.innerHTML=S.map((x,i)=>`<li><button role="tab" id="tab-${i}" aria-selected="${i===0}" aria-controls="detail" data-i="${i}">${x.t}<i aria-hidden="true">→</i></button></li>`).join('');
+const show=i=>{const x=S[i];
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
+ det.innerHTML=`<div class="ph svcph"><svg viewBox="0 0 260 180" aria-hidden="true">${ICON[x.ic]}</svg><img src="${U+x.im}" alt="${x.t}" onerror="this.remove()"></div><h3>${x.t}</h3><p class="lead">${x.d}</p><ul>${x.p.map(y=>`<li>${y}</li>`).join('')}</ul><p class="who">Für: ${x.w}</p><a class="btn pri" style="align-self:flex-start" href="#kontakt">Zu diesem Thema beraten lassen →</a>`;
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{const b=e.target.closest('button');if(!b)return;let i=+b.dataset.i;
+ if(e.key==='ArrowDown'||e.key==='ArrowRight')i=(i+1)%S.length;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')i=(i+S.length-1)%S.length;else return;
+ e.preventDefault();show(i);document.getElementById('tab-'+i).focus()});
+show(0);
+document.getElementById('flinks').innerHTML=S.map((x,i)=>`<li><a href="#leistungen" data-i="${i}">${x.s}</a></li>`).join('');
+document.getElementById('flinks').addEventListener('click',e=>{const a=e.target.closest('a');if(a)show(+a.dataset.i)});
+
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+
+document.querySelectorAll('.ph>img').forEach(i=>{const f=()=>i.remove();if(i.complete&&!i.naturalWidth)f();else i.addEventListener('error',f)});
+
+const f=document.getElementById('form'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ if(!v('f-name')||!v('f-mail')||!v('f-msg')){ok.textContent='Bitte Name, E-Mail und Nachricht ausfüllen.';ok.classList.add('show');return}
+ const body=`${v('f-msg')}\n\n${v('f-name')}${v('f-firma')?'\n'+v('f-firma'):''}\n${v('f-mail')}${v('f-tel')?'\nTel. '+v('f-tel'):''}`;
+ location.href='mailto:steuerkanzlei@schaudeck-stb.de?subject='+encodeURIComponent(v('f-betreff')||'Anfrage über die Website')+'&body='+encodeURIComponent(body);
+ ok.textContent='Ihr E-Mail-Programm wird geöffnet. Falls nicht, schreiben Sie uns direkt an steuerkanzlei@schaudeck-stb.de.';ok.classList.add('show');
+});
+}
+</script>
+</body>
+</html>
