@@ -107,7 +107,7 @@
   const fine = matchMedia('(pointer: fine)').matches && !reduce;
   if (fine) {
     // Hero spotlight + layered mouse parallax
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.hero1');
     const layers = [...document.querySelectorAll('#scene .layer')];
     hero.addEventListener('mousemove', (e) => {
       const r = hero.getBoundingClientRect();
@@ -144,14 +144,69 @@
     const dot = document.createElement('div'); dot.className = 'cursor-dot';
     document.body.append(ring, dot);
     let mx = 0, my = 0, rx = 0, ry = 0;
-    addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`; document.body.classList.add('has-cursor'); });
+    const lightZones = '.hero1, .hero3, .team, .footer, .marquee, .svc-row:hover, .svc-panel, .visit, .hero2__stat';
+    addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; const lt = !!(e.target.closest && e.target.closest(lightZones)); ring.classList.toggle('is-light', lt); dot.classList.toggle('is-light', lt); dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`; document.body.classList.add('has-cursor'); });
     document.addEventListener('mouseleave', () => document.body.classList.remove('has-cursor'));
     const loop = () => { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); };
     loop();
-    document.querySelectorAll('a, button, input, textarea, .card').forEach((el) => {
+    document.querySelectorAll('a, button, input, textarea, .card, .fan-card').forEach((el) => {
       el.addEventListener('mouseenter', () => ring.classList.add('is-hover'));
       el.addEventListener('mouseleave', () => ring.classList.remove('is-hover'));
     });
+  }
+
+  // ===== Design variants (hero / services) =====
+  const params = new URLSearchParams(location.search);
+  const setVariant = (group, v) => {
+    v = String(v);
+    if (!document.querySelector(`[data-variant="${group}"][data-v="${v}"]`)) v = '1';
+    document.querySelectorAll(`[data-variant="${group}"]`).forEach((el) => (el.hidden = el.dataset.v !== v));
+    document.querySelectorAll(`.switcher [data-set="${group}"]`).forEach((b) => b.classList.toggle('is-active', b.dataset.v === v));
+    if (group === 'hero') document.body.classList.toggle('hero-light', v === '2');
+    params.set(group, v);
+    history.replaceState(null, '', `${location.pathname}?${params}${location.hash}`);
+  };
+  setVariant('hero', params.get('hero') || 1);
+  setVariant('services', params.get('services') || 1);
+  document.querySelectorAll('.switcher button').forEach((b) => b.addEventListener('click', () => {
+    setVariant(b.dataset.set, b.dataset.v);
+    if (b.dataset.set === 'services') document.getElementById('leistungen').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
+  // Services V2: floating image preview following the cursor
+  const preview = document.querySelector('.svc-preview');
+  if (preview && fine) {
+    const pimg = preview.querySelector('img');
+    let tx = 0, ty = 0, cx = 0, cy = 0, on = false;
+    document.querySelectorAll('.svc-row').forEach((row) => {
+      row.addEventListener('mouseenter', () => { pimg.src = row.dataset.img; preview.classList.add('is-on'); on = true; });
+      row.addEventListener('mouseleave', () => { preview.classList.remove('is-on'); on = false; });
+      row.addEventListener('mousemove', (e) => { tx = e.clientX + 40; ty = e.clientY; if (!cx) { cx = tx; cy = ty; } });
+    });
+    const follow = () => { cx += (tx - cx) * .14; cy += (ty - cy) * .14; preview.style.transform = `translate(${cx}px, ${cy}px) translate(0,-50%) rotate(${on ? (tx - cx) * .05 : 0}deg)`; requestAnimationFrame(follow); };
+    follow();
+  }
+
+  // Services V3: tabs with autoplay
+  const tabsWrap = document.querySelector('.svc-tabs');
+  if (tabsWrap) {
+    const tabs = [...tabsWrap.querySelectorAll('.svc-tab')], panels = [...tabsWrap.querySelectorAll('.svc-panel')];
+    let cur = 0, timer;
+    const show = (i) => {
+      cur = i;
+      tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); if (k === i) { t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; } });
+      panels.forEach((p, k) => p.classList.toggle('is-active', k === i));
+      const bar = tabs[i].querySelector('.svc-tab__bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    };
+    const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (!tabsWrap.classList.contains('is-paused') && !tabsWrap.hidden) show((cur + 1) % tabs.length); }, 5000); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { show(i); play(); });
+      if (fine) t.addEventListener('mouseenter', () => { show(i); play(); });
+    });
+    tabsWrap.addEventListener('mouseenter', () => tabsWrap.classList.add('is-paused'));
+    tabsWrap.addEventListener('mouseleave', () => tabsWrap.classList.remove('is-paused'));
+    play();
   }
 
   // Contact form -> mailto (static hosting)
