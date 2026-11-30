@@ -622,3 +622,6 @@ body.hero-light .nav:not(.is-scrolled):not(.is-open) .btn--small{background:var(
 @media (prefers-reduced-motion:reduce){
   .hero2__img,.hero2__img img{clip-path:none;animation:none}.hero2__stat,.hero2__chip,.hero3__fan{opacity:1}
 }
+.hero2__stat strong span{font-size:inherit;opacity:1}
+.hero2__stat>span{display:block;font-size:.85rem;opacity:.9;margin-top:4px}
+.hero2 .pill,.hero1 .pill{align-self:flex-start}
