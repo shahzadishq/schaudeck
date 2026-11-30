@@ -26,23 +26,6 @@
     h.classList.remove('reveal'); h.classList.add('split'); splitWords(h, { n: 0 });
   });
 
-  // per-character split (hero 4 title)
-  const splitChars = (node, counter) => {
-    [...node.childNodes].forEach((ch) => {
-      if (ch.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        [...ch.textContent].forEach((c) => {
-          if (c === ' ') { frag.appendChild(document.createTextNode(' ')); return; }
-          const s = document.createElement('span'); s.className = 'c'; s.textContent = c; s.style.setProperty('--i', counter.n++);
-          frag.appendChild(s);
-        });
-        ch.replaceWith(frag);
-      } else if (ch.nodeType === 1) splitChars(ch, counter);
-    });
-  };
-  const charCounter = { n: 0 };
-  document.querySelectorAll('.hero4__title .chars').forEach((el) => splitChars(el, charCounter));
-
   // ---------- Reveal on scroll ----------
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -167,7 +150,7 @@
     });
 
     // spotlight that follows the mouse (bento tiles, glow cards)
-    document.querySelectorAll('.bento, .glow-card').forEach((el) => {
+    document.querySelectorAll('.glow-card').forEach((el) => {
       el.addEventListener('mousemove', (e) => {
         const r = el.getBoundingClientRect();
         el.style.setProperty('--mx', e.clientX - r.left + 'px'); el.style.setProperty('--my', e.clientY - r.top + 'px');
@@ -179,25 +162,16 @@
     const dot = document.createElement('div'); dot.className = 'cursor-dot';
     document.body.append(ring, dot);
     let mx = 0, my = 0, rx = 0, ry = 0;
-    const lightZones = '.hero1, .hero3, .hero5, .hero7, .b-main, .b-visit, .b-call, .team, .footer, .marquee, .svc-panel, .visit, .hero2__stat, .acc, .stack-card--red, .hs-card, .svc-glow, .hero4__window';
+    const lightZones = '.hero1, .hero3, .hero5, .hero7, .team, .footer, .marquee, .svc-panel, .visit, .hero2__stat, .acc, .stack-card--red, .hs-card, .svc-glow, .future';
     addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; const lt = !!(e.target.closest && e.target.closest(lightZones)); ring.classList.toggle('is-light', lt); dot.classList.toggle('is-light', lt); dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`; document.body.classList.add('has-cursor'); });
     document.addEventListener('mouseleave', () => document.body.classList.remove('has-cursor'));
     const loop = () => { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); };
     loop();
-    document.querySelectorAll('a, button, input, textarea, .card, .fan-card, .bento, .acc').forEach((el) => {
+    document.querySelectorAll('a, button, input, textarea, .card, .fan-card, .acc').forEach((el) => {
       el.addEventListener('mouseenter', () => ring.classList.add('is-hover'));
       el.addEventListener('mouseleave', () => ring.classList.remove('is-hover'));
     });
   }
-
-  // ---------- Hero 4: scroll zoom ----------
-  const h4 = document.querySelector('.hero4');
-  scrollHooks.push(() => {
-    if (!isShown(h4)) return;
-    const r = h4.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - innerHeight));
-    h4.style.setProperty('--p', p.toFixed(4));
-  });
 
   // ---------- Hero 5: slideshow ----------
   const h5 = document.querySelector('.hero5');

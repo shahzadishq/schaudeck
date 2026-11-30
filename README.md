@@ -11,5 +11,5 @@ Deployed with GitHub Pages.
 
 ## Design variants
 Append `?hero=N&services=M` to the URL, or use the switcher on the page.
-- Hero: 1 red/rotating words · 2 split white · 3 centered fan · 4 scroll-zoom · 5 slideshow · 6 bento grid · 7 dot field + typewriter
+- Hero: 1 red/rotating words · 2 split white · 3 centered fan · 4 slideshow · 5 dot field + typewriter
 - Services: 1 3D cards · 2 tabs · 3 accordion · 4 stacking cards · 5 horizontal gallery · 6 glow cards
