@@ -6,6 +6,40 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const isShown = (el) => el && !el.closest('[hidden]');
 
+  // ---------- Premium loader ----------
+  const root = document.documentElement;
+  const loader = document.querySelector('.loader');
+  if (loader && root.classList.contains('is-loading')) {
+    const pctEl = loader.querySelector('.loader__pct');
+    const t0 = performance.now(), MIN = reduce ? 200 : 1300, MAX = 4500;
+    const imgs = [...document.images].filter((i) => !i.closest('[hidden]') && i.loading !== 'lazy' && !i.closest('.loader'));
+    let loaded = 0, done = false, shown = 0;
+    const bump = () => loaded++;
+    imgs.forEach((i) => { if (i.complete) bump(); else { i.addEventListener('load', bump, { once: true }); i.addEventListener('error', bump, { once: true }); } });
+    const finish = () => (done = true);
+    if (document.readyState === 'complete') finish(); else addEventListener('load', finish);
+    setTimeout(finish, MAX);
+    const leave = () => {
+      loader.classList.add('is-leaving');
+      root.classList.remove('is-loading');
+      setTimeout(() => loader.remove(), 1500);
+    };
+    const tick = () => {
+      const t = performance.now() - t0;
+      const byImgs = imgs.length ? loaded / imgs.length : 1;
+      const goal = done ? 1 : Math.min(0.92, Math.max(byImgs * 0.9, Math.min(t / 2600, 0.85)));
+      shown += (goal - shown) * (done ? 0.2 : 0.08);
+      if (goal - shown < 0.004) shown = goal;
+      loader.style.setProperty('--lp', shown.toFixed(3));
+      pctEl.textContent = Math.round(shown * 100) + '%';
+      if (done && shown >= 1 && t >= MIN) return setTimeout(leave, 180);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  } else {
+    root.classList.remove('is-loading');
+  }
+
   // ---------- Text splitting ----------
   const splitWords = (node, counter) => {
     [...node.childNodes].forEach((ch) => {
@@ -32,7 +66,7 @@
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal, .split').forEach((el) => io.observe(el));
+  document.querySelectorAll('.reveal, .split, .footer__mark').forEach((el) => io.observe(el));
 
   // ---------- Counters ----------
   const countIO = new IntersectionObserver((entries) => {
