@@ -72,9 +72,9 @@ a:hover .arrow,button:hover .arrow{transform:translateX(4px)}
 .nav.is-open .nav__toggle span:last-child{transform:translateY(-4px) rotate(-45deg)}
 
 /* logo */
-.logo{height:46px;width:auto;mix-blend-mode:multiply;transition:height .4s var(--ease)}
-.nav.is-scrolled .logo{height:38px}
-.logo--light{height:52px;filter:invert(1) grayscale(1) brightness(1.6);mix-blend-mode:screen}
+.logo{height:52px;width:auto;background:#fff;padding:6px 12px;border-radius:10px;box-shadow:0 4px 14px -6px rgba(1,16,19,.18);transition:height .4s var(--ease)}
+.nav.is-scrolled .logo{height:44px;box-shadow:none}
+.logo--light{height:56px;background:none;box-shadow:none;padding:0;filter:invert(1) grayscale(1) brightness(1.6);mix-blend-mode:screen}
 
 /* hero */
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;position:relative;padding:130px 0 90px;overflow:hidden}
