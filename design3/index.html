@@ -476,7 +476,7 @@ document.fonts&&document.fonts.ready.then(fit);fit();addEventListener('resize',f
 if(!calm)setInterval(()=>{const a=rw[ri];a.classList.remove('on');a.classList.add('out');ri=(ri+1)%rw.length;const b=rw[ri];b.classList.remove('out');void b.offsetWidth;b.classList.add('on');setTimeout(()=>a.classList.remove('out'),800)},2600);
 
 // Counters
-const count=el=>{const to=+el.dataset.to;if(calm){el.textContent=to;return}const t0=performance.now(),d=1800;const f=t=>{const p=Math.min((t-t0)/d,1);el.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const count=el=>{if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to;if(calm){el.textContent=to;return}const t0=performance.now(),d=1800;const f=t=>{const p=Math.min(Math.max((t-t0)/d,0),1);el.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 
 // Reveal
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll?.('.count').forEach(count);if(e.target.classList.contains('count'))count(e.target);rio.unobserve(e.target)}}),{threshold:.15});
